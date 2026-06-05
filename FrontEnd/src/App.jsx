@@ -7,7 +7,7 @@ import { mainRoutes } from "./routes/mainRoutes";
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/Alsace-Eco-Service">
       <Routes>
         <Route element={<MainLayout />}>
           {mainRoutes.map(({ path, element }) => (
