@@ -10,12 +10,12 @@ export default function Header() {
       <div className="header__container">
         <Link to="/" className="logo">
           <img
-            src="/logo/Logo_Alsace_Eco_Service.png"
+            src={`${import.meta.env.BASE_URL}logo/Logo_Alsace_Eco_Service.png`}
             alt="Logo Alsace Eco Service"
             className="logo__image"
           />
         </Link>
-        
+
         <Navigation />
       </div>
     </header>
