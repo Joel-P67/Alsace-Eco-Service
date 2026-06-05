@@ -1,0 +1,102 @@
+@use "../../styles/utils/variables" as *;
+@use "../../styles/utils/mixins" as *;
+@use "sass:color" as c;
+
+/* =========================
+   BASE BUTTON
+========================= */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.75rem 1.5rem;
+
+  font-family: $font-display;
+  font-size: 1rem;
+  font-weight: 600;
+
+  border-radius: 10px;
+  border: 1px solid transparent;
+
+  text-decoration: none;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    transform 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out,
+    background-color 0.2s ease-in-out,
+    color 0.2s ease-in-out;
+
+  /* Accessibilité clavier */
+  &:focus-visible {
+    outline: 3px solid rgba(34, 161, 125, 0.4);
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* =========================
+   PRIMARY
+========================= */
+
+.button--primary {
+  background: $color-primary;
+  color: white;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+
+    background: c.adjust($color-primary, $lightness: -6%);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* =========================
+   SECONDARY
+========================= */
+
+.button--secondary {
+  background: transparent;
+  color: $color-primary;
+  border: 2px solid $color-primary;
+
+  &:hover {
+    background: c.adjust($color-primary, $lightness: 40%, $alpha: -0.9);
+  }
+
+  &:active {
+    background: c.adjust($color-primary, $lightness: 30%, $alpha: -0.85);
+  }
+}
+
+/* =========================
+   GHOST
+========================= */
+
+.button--ghost {
+  background: transparent;
+  color: $color-text;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  &:active {
+    background: rgba(0, 0, 0, 0.08);
+  }
+}

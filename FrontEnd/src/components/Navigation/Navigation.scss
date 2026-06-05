@@ -1,0 +1,194 @@
+// FrontEnd/src/components/Navigation/Navigation.scss
+@use "../../styles/utils/variables" as *;
+@use "../../styles/utils/mixins" as *;
+
+/* ========================= 
+    BASE 
+========================= */
+.navigation {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex: 1;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.menu,
+.submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.submenu {
+  display: none;
+}
+
+/* ========================= 
+    BURGER 
+========================= */
+.navigation__burger {
+  font-size: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: $color-primary-dark;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+  &:hover {
+    color: $color-primary;
+    transform: scale(1.05);
+  }
+  &:active {
+    transform: scale(0.95);
+  }
+  &:focus-visible {
+    outline: 3px solid rgba(34, 161, 125, 0.4);
+    outline-offset: 3px;
+  }
+}
+
+/* ========================= 
+    MOBILE MENU 
+========================= */
+.menu {
+  position: fixed;
+  top: $header-height;
+  left: 0;
+  right: 0;
+  height: calc(100dvh - #{$header-height});
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 1rem 0;
+  z-index: $z-menu;
+}
+.menu--open {
+  display: flex;
+}
+
+/* ========================= 
+    MENU ITEMS 
+========================= */
+.menu__item {
+  width: 100%;
+  text-align: center;
+}
+.menu__link,
+.menu__button {
+  padding: 10px 0;
+  font-size: 1rem;
+  font-family: $font-display;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  color: $color-primary;
+  text-shadow: $shadow-text-sm;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.menu__link:hover,
+.menu__button:hover {
+  color: $color-primary-dark;
+  transform: translateY(-1px);
+}
+.menu__link:active,
+.menu__button:active {
+  transform: translateY(0);
+}
+.menu__link:focus-visible,
+.menu__button:focus-visible {
+  outline: 3px solid rgba(34, 161, 125, 0.4);
+  outline-offset: 3px;
+}
+
+/* ========================= 
+    SUBMENU MOBILE 
+========================= */
+.submenu--mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-top: $spacing-sm;
+}
+.submenu__link {
+  font-family: $font-display;
+  color: $color-accent;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.submenu__link:hover {
+  color: $color-success;
+  transform: translateY(-1px);
+}
+.submenu__link:focus-visible {
+  outline: 3px solid rgba(34, 161, 125, 0.4);
+  outline-offset: 3px;
+}
+
+/* ========================= 
+    SUBMENU DESKTOP (OVERLAY) 
+========================= */
+.submenu--desktop {
+  position: fixed;
+  top: $header-height;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: $spacing-lg;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: $shadow-md;
+  z-index: $z-submenu;
+}
+.submenu--desktop .submenu__link {
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.submenu--desktop .submenu__link:hover {
+  color: $color-success;
+  transform: translateY(-1px);
+}
+
+/* ========================= 
+    DESKTOP MENU 
+========================= */
+@media (min-width: $breakpoint-desktop) {
+  .navigation__burger {
+    display: none;
+  }
+  .menu {
+    position: static;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: $spacing-md;
+    flex-wrap: nowrap;
+    background: none;
+    backdrop-filter: none;
+  }
+  .menu__link,
+  .menu__button {
+    text-align: center;
+    line-height: 1.2;
+  }
+  .submenu--mobile {
+    display: none;
+  }
+}

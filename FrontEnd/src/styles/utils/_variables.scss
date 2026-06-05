@@ -1,0 +1,94 @@
+// FrontEnd\src\styles\utils\_variables.scss
+
+/* =========================
+   COLORS - BRAND SYSTEM
+========================= */
+
+$color-primary: #3CB4A1;        // actions, liens principaux
+$color-primary-dark: #22A17D;   // titres, éléments forts
+
+$color-accent: #8EBF22;         // CTA secondaires, badges
+$color-accent-soft: #BAD587;    // hover / highlights doux
+
+/* TEXT */
+$color-text: #1f2a2a;           // texte principal
+$color-text-muted: #58706F;     // texte secondaire
+
+/* SURFACE */
+$color-surface: rgba(255, 255, 255, 0.5);
+
+/* OPTIONAL: UI STATES */
+$color-success: #27A44F;
+$color-info: #3CB4A1;
+$color-warning: #8EBF22;
+
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+
+$font-display: "Courgette", cursive;
+$font-text: "Inter", sans-serif;
+
+/* =========================
+   BORDER RADIUS
+========================= */
+
+$radius-xs: 4px;
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 20px;
+$radius-xl: 28px;
+
+/* full pill (boutons, badges) */
+$radius-full: 999px;
+
+/* =========================
+   SHADOWS
+========================= */
+
+/* Text shadows */
+$shadow-text-sm: 0 1px 2px rgba(0, 0, 0, 0.15);
+$shadow-text-md: 0 2px 6px rgba(0, 0, 0, 0.2);
+$shadow-text-lg: 0 3px 10px rgba(0, 0, 0, 0.25);
+
+/* Box shadows */
+$shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
+$shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+$shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.18);
+
+/* Glass / UI soft shadow (utile pour cards, hero, containers) */
+$shadow-glass: 0 8px 24px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.05);
+
+/* =========================
+   LAYOUT
+========================= */
+
+$header-height: 80px;
+$footer-height: 60px;
+
+/* =========================
+   SPACING
+========================= */
+
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 2rem;
+$spacing-lg: 3rem;
+$spacing-xl: 4rem;
+
+/* =========================
+   Z-INDEX
+========================= */
+
+$z-header: 1000;
+$z-menu: 1100;
+$z-submenu: 1200;
+
+/* =========================
+   BREAKPOINTS
+========================= */
+
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+$breakpoint-large: 1440px;

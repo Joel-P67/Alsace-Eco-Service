@@ -1,0 +1,91 @@
+// FrontEnd/src/styles/base/_globals.scss
+
+@use "../utils/variables" as *;
+
+/* =========================
+   ROOT
+========================= */
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body {
+  overflow-x: hidden;
+  position: relative;
+  margin: 0;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background-image: linear-gradient(to right bottom, #3cb4a1, #66c2b0, #88d0c0, #a8ded1, #c6ece2, #c3ebe0, #c1e9dd, #bee8db, #9bd6c4, #78c5ac, #53b395, #22a17d);
+
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* =========================
+   HEADER FIXE
+========================= */
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: $header-height;
+
+  background: $color-surface;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  z-index: $z-header;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+main {
+  flex: 1;
+}
+
+.page-container {
+  max-width: min(1800px, 92vw);
+
+  margin: calc(#{$header-height} + #{$spacing-md}) auto
+    $spacing-md;
+
+  padding: $spacing-md;
+
+  background: $color-surface;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-radius: $radius-md;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  box-shadow: $shadow-lg;
+}
+
+.page-container article + article {
+  margin-top: $spacing-sm;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  min-height: $footer-height;
+}

@@ -1,0 +1,48 @@
+// FrontEnd\src\styles\base\_typography.scss
+
+@use "../utils/variables" as *;
+
+body {
+  font-family: $font-text;
+  line-height: 1.5;
+  color: $color-text;
+}
+
+h1, h2, h3 {
+  font-family: $font-display;
+  color: $color-primary-dark;
+  text-shadow: $shadow-text-sm;
+  margin-top: $spacing-sm;
+}
+
+p {
+  font-family: $font-text;
+  color: $color-text;
+}
+
+a {
+  font-family: inherit;
+  color: inherit;
+  text-decoration: none;
+  text-shadow: $shadow-text-sm;
+}
+
+.page-container ul {
+  list-style: none;
+  padding: 0;
+}
+
+.page-container li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.page-container li::before {
+  content: "•";
+
+  position: absolute;
+  left: 0;
+
+  color: $color-accent;
+  font-weight: 700;
+}

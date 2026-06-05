@@ -1,0 +1,92 @@
+// FrontEnd/src/components/Hero/Hero.scss
+
+@use "../../styles/utils/variables" as *;
+@use "../../styles/utils/mixins" as *;
+
+.hero {
+  height: calc(100vh - #{$header-height});
+  margin-top: $header-height;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+  overflow: hidden;
+
+  background: url("/fond-accueil/fond-hero.jpg") center/cover no-repeat;
+}
+
+/* overlay pour lisibilité */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* contenu */
+.hero__content {
+  position: relative;
+  z-index: 1;
+
+  text-align: center;
+  max-width: 900px;
+  padding: 0 1.5rem;
+}
+
+/* titre principal */
+.hero__title {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.3;
+  color: white;
+}
+
+/* partie fixe */
+.hero__titleMain {
+  font-family: $font-display;
+  display: block;
+}
+
+.hero__titleInline {
+  font-family: $font-text;
+  font-weight: 400;
+}
+
+/* zone dynamique */
+.hero__dynamic {
+  display: inline-block;
+  margin-left: $spacing-sm;
+
+  font-family: $font-text;
+  font-weight: 600;
+  color: $color-accent;
+
+  min-width: 180px; // évite les sauts de layout
+  text-align: left;
+}
+
+/* mot animé */
+.hero__word {
+  display: inline-block;
+
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* état entrant */
+.hero__word.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* état sortant */
+.hero__word.is-out {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+/* subtitle */
+.hero__subtitle {
+  margin-top: $spacing-sm;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.85);
+}

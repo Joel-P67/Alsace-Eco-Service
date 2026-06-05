@@ -1,0 +1,79 @@
+// FrontEnd\src\components\Header\Header.scss
+
+@use "../../styles/utils/variables" as *;
+@use "../../styles/utils/mixins" as *;
+
+/* =========================
+   HEADER CONTAINER
+========================= */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: $header-height;
+  z-index: $z-header;
+
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: $shadow-md;
+}
+
+/* NOUVEAU WRAPPER */
+.header__container {
+  max-width: min(1800px, 92vw);
+  height: 100%;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 20px;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    text-decoration: none;
+}
+
+.logo__image {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* =========================
+   HOVER STATE
+========================= */
+
+.logo:hover .logo__text {
+    color: $color-primary;
+    transition: 0.2s ease;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+    .logo__text {
+        display: none;
+    }
+
+    .header {
+        padding: 0 15px;
+    }
+}

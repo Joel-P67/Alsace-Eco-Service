@@ -1,0 +1,6 @@
+// FrontEnd\src\styles\utils\_functions.scss
+
+// Exemple futur : conversion px → rem
+@function rem($px) {
+  @return ($px / 16) * 1rem;
+}

@@ -1,0 +1,8 @@
+@use "../../../../styles/utils/variables" as *;
+@use "../../../../styles/utils/mixins" as *;
+
+.button-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
